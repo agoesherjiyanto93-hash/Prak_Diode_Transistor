@@ -1,0 +1,152 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[indonesian, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{indonesian}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default font to Sans Serif (Noto Sans)
+\babelfont{rm}{Noto Sans}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+% --- END UNIVERSAL PREAMBLE BLOCK ---
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[european, straightvoltages]{circuitikz}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% Header & Footer - Menyesuaikan headheight untuk menghindari warning
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Elektronika Dasar - Kelas X}
+\rhead{Dioda \& Transistor}
+\cfoot{Halaman \thepage}
+
+% Kustomisasi Judul
+\titleformat{\section}{\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[{\titlerule[0.8pt]}]
+
+\begin{document}
+
+\begin{center}
+    \textbf{\huge LAPORAN PRAKTIKUM SISWA}\\
+    \vspace{2mm}
+    \textbf{\Large Unit 01: Karakteristik Komponen Semikonduktor}\\
+    \vspace{5mm}
+    \begin{tabular}{|p{3.5cm} p{4.5cm} | p{3.5cm} p{4.5cm}|}
+        \hline
+        Nama Praktikan & & Kelas / No. Absen & \\ \hline
+        Pembimbing/Guru & & Waktu Praktik & 4 x 45 Menit \\ \hline
+    \end{tabular}
+\end{center}
+
+\section{Keselamatan dan Kesehatan Kerja (K3)}
+\begin{itemize}
+    \item \textbf{Pakaian Kerja:} Gunakan seragam praktik (wearpack) sesuai peraturan bengkel.
+    \item \textbf{Cek Sumber Tegangan:} Pastikan Power Supply dalam kondisi mati (OFF) sebelum merangkai komponen.
+    \item \textbf{Polaritas:} Perhatikan kutub positif dan negatif pada LED, Dioda, dan Baterai. Pemasangan terbalik dapat mengakibatkan kerusakan komponen.
+    \item \textbf{Ketelitian:} Hindari hubungan singkat (\textit{short circuit}) antar kabel jumper di atas breadboard.
+\end{itemize}
+
+\section{Tujuan Praktikum}
+\begin{enumerate}
+    \item Siswa dapat mengidentifikasi kaki Katoda dan Anoda pada fisik dioda dengan benar.
+    \item Siswa dapat menentukan jenis transistor (NPN/PNP) dan letak kaki B, C, E menggunakan multimeter.
+    \item Siswa memahami aplikasi dioda sebagai penyearah arus searah.
+    \item Siswa mampu merakit rangkaian transistor sebagai saklar elektronik sederhana.
+\end{enumerate}
+
+\section{Alat dan Bahan}
+\begin{itemize}
+    \item 1 unit Multimeter Analog atau Digital.
+    \item 1 unit Power Supply DC / Baterai 9V.
+    \item 1 buah Dioda Silikon tipe 1N4007.
+    \item 1 buah Transistor tipe BC547 atau FCS 9013.
+    \item LED, Resistor (220$\Omega$, 1k$\Omega$, 10k$\Omega$), Saklar Push-Button.
+    \item Breadboard dan kabel jumper secukupnya.
+\end{itemize}
+
+\section{Identifikasi Visual Komponen}
+\begin{center}
+    \begin{tabular}{|c|c|p{8cm}|}
+        \hline
+        \textbf{Nama} & \textbf{Simbol} & \textbf{Cara Identifikasi Fisik} \\ \hline
+        Dioda & 
+        \begin{circuitikz}[scale=0.5] \draw (0,0) to[D] (2,0); \end{circuitikz} & 
+        Cari tanda gelang berwarna perak. Sisi yang ada gelangnya adalah kaki \textbf{Katoda (-)}. \\ \hline
+        Transistor & 
+        \begin{circuitikz}[scale=0.5] \draw (0,0) node[npn]{}; \end{circuitikz} & 
+        Sisi datar menghadap ke depan. Urutan kaki biasanya E-B-C atau C-B-E (cek datasheet). \\ \hline
+    \end{tabular}
+\end{center}
+
+\section{Langkah Kerja \& Skema Rangkaian}
+
+\subsection{Kegiatan 1: Pengujian Dioda}
+\begin{enumerate}
+    \item Atur multimeter pada posisi Ohm-meter ($\times 10$).
+    \item Hubungkan probe multimeter ke kaki dioda secara bergantian (\textit{Forward} \& \textit{Reverse}).
+    \item Rakitlah rangkaian pengujian cahaya seperti gambar berikut:
+\end{enumerate}
+
+\begin{center}
+    \begin{circuitikz}[scale=0.9]
+        \draw (0,0) to[battery2, l=9V] (0,3)
+              to[R, l=1k$\Omega$] (3,3)
+              to[D, l=1N4007] (3,1.5)
+              to[led, l=LED] (3,0)
+              -- (0,0);
+    \end{circuitikz}
+    \par \textit{Catatan: Jika LED menyala, dioda berada dalam kondisi Forward Bias.}
+\end{center}
+
+\subsection{Kegiatan 2: Transistor Sebagai Saklar (Switching)}
+\begin{enumerate}
+    \item Pasang transistor pada breadboard.
+    \item Hubungkan kaki Kolektor ke beban (LED + Resistor) dan Emitor ke negatif (Ground).
+    \item Berikan pemicu arus pada kaki Basis melalui resistor 10k$\Omega$.
+\end{enumerate}
+
+\begin{center}
+    \begin{circuitikz}[scale=0.9]
+        \draw (0,0) node[ground] {} to[battery2, l=6V] (0,4) -- (4,4);
+        \draw (4,4) to[R, l=220$\Omega$] (4,3) to[led, l=LED] (4,2) node[npn, anchor=C] (Q1) {NPN};
+        \draw (Q1.E) -- (4,0) node[ground] {};
+        \draw (Q1.B) to[R, l=10k$\Omega$] (1.5,1.5) to[push button, l=Saklar] (1.5,4);
+    \end{circuitikz}
+\end{center}
+
+\section{Lembar Hasil Pengamatan}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Percobaan} & \textbf{Kondisi LED (Nyala/Mati)} & \textbf{Analisis Arus} \\ \hline
+        Dioda Forward Bias & & \\ \hline
+        Dioda Reverse Bias & & \\ \hline
+        Transistor (Saklar ON) & & \\ \hline
+        Transistor (Saklar OFF) & & \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Rubrik Penilaian Praktik}
+\begin{center}
+    \begin{tabular}{|l|l|c|c|}
+        \hline
+        \textbf{No} & \textbf{Kriteria Penilaian} & \textbf{Skor Maks} & \textbf{Nilai Siswa} \\ \hline
+        1 & Penggunaan Alat \& K3 & 20 & \\ \hline
+        2 & Ketepatan Hasil Pengukuran Komponen & 30 & \\ \hline
+        3 & Kerapian dan Keberhasilan Rangkaian & 30 & \\ \hline
+        4 & Kesimpulan Laporan & 20 & \\ \hline
+        \multicolumn{2}{|l|}{\textbf{SKOR TOTAL}} & \textbf{100} & \\ \hline
+    \end{tabular}
+\end{center}
+
+\end{document}
